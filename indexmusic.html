@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For my love</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,serif;background:#1d1b3a;color:#fff6ea;text-align:center;overflow-x:hidden}
+section{display:none;min-height:100vh;padding:28px 18px;flex-direction:column;align-items:center;justify-content:center;gap:16px}section.on{display:flex}
+h1{font-weight:400;font-size:28px}button{font:16px Georgia;background:#f4b860;color:#2b1d14;border:0;border-radius:30px;padding:12px 26px;cursor:pointer}
+.house{width:min(320px,90vw);cursor:pointer}
+#room{background:linear-gradient(#f3d9c4 0 80%,#a8724f 80%);color:#4a2c1d}
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:min(360px,100%)}
+.frame{aspect-ratio:1;background:#fff;border:7px solid #8a5a3b;border-radius:6px;box-shadow:0 5px 10px #0003;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;color:#d9838f}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover}.minis{width:220px}
+#pop{display:none;position:fixed;inset:0;background:#000c;z-index:3;padding:24px;flex-direction:column;align-items:center;justify-content:center;gap:14px}#pop img{max-width:100%;max-height:70vh}
+.paper{background:#fffaf0;color:#3a2618;border-radius:8px;padding:26px 22px;max-width:380px;line-height:1.7;text-align:left}
+canvas{position:fixed;inset:0;pointer-events:none}
+.frame{aspect-ratio:3/4;padding:0;border-radius:6px;position:relative}.frame b{position:absolute;color:#fff;text-shadow:0 0 8px #000}#pop video{max-width:100%;max-height:70vh}
+#room{background:linear-gradient(#f3d9c4 calc(100% - 190px),#a8724f 0)}.wall .frame:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+</style>
+<section class="on" id="door"><h1>For my love</h1><p>Knock on the door</p>
+<svg class="house" viewBox="0 0 300 270" role="button" aria-label="Open the door" onclick="go('room')">
+<circle cx="255" cy="35" r="18" fill="#fdf0c2"/><path d="M20 120L150 25l130 95z" fill="#b5566a"/><rect x="45" y="118" width="210" height="140" fill="#f3d9c4"/>
+<rect x="68" y="145" width="50" height="45" rx="4" fill="#ffd36e"/><path d="M93 145v45M68 167h50" stroke="#8a5a3b" stroke-width="4"/>
+<path d="M160 258v-75q30-28 60 0v75z" fill="#8a5a3b"/><circle cx="208" cy="220" r="5" fill="#f4b860"/><rect x="10" y="256" width="280" height="10" rx="5" fill="#4d6b57"/></svg></section>
+<section id="room"><h1>Our home</h1><p>Tap a picture</p><div class="wall" id="wall"></div><svg class="minis" viewBox="0 0 220 190" aria-label="Us, holding hands">
+<ellipse cx="110" cy="182" rx="90" ry="7" fill="#0003"/>
+<!-- him -->
+<g><rect x="50" y="138" width="15" height="42" rx="7" fill="#3d4a63"/><rect x="72" y="138" width="15" height="42" rx="7" fill="#3d4a63"/>
+<path d="M42 92q26-14 52 0l4 54H38z" fill="#7f9c8a"/>
+<path d="M44 96Q30 120 34 140" stroke="#7f9c8a" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="34" cy="143" r="6.5" fill="#d9a077"/>
+<path d="M90 96Q104 118 110 132" stroke="#7f9c8a" stroke-width="13" fill="none" stroke-linecap="round"/>
+<rect x="61" y="76" width="14" height="14" fill="#d9a077"/>
+<circle cx="40" cy="57" r="6" fill="#d9a077"/><circle cx="96" cy="57" r="6" fill="#d9a077"/>
+<path d="M39 56C36 22 58 16 72 18c22 2 30 18 25 40q-1 12-8 19-3-6-8-3-5 8-13 7-7 3-13-3-7 2-9-5-7-3-7-17z" fill="#64432b"/>
+<path d="M50 34q14-12 34-6M46 50q8-4 12-14M80 34q10 8 11 24" stroke="#835b3b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<!-- her -->
+<g><rect x="138" y="148" width="12" height="32" rx="6" fill="#d9a077"/><rect x="158" y="148" width="12" height="32" rx="6" fill="#d9a077"/>
+<path d="M134 98q20-12 40 0l16 56q-36 12-72 0z" fill="#d9838f"/>
+<path d="M174 102q14 20 12 38" stroke="#d9838f" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="186" cy="143" r="6" fill="#d9a077"/>
+<path d="M134 102q-12 18-24 30" stroke="#d9838f" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="110" cy="134" r="7" fill="#d9a077"/>
+<path d="M154 34c-30 0-32 30-31 50 0 22-8 30-5 40 12 9 24 3 36 7 14-4 28 3 37-8 2-12-7-20-6-40 1-22-3-49-31-49z" fill="#4a2c1d"/>
+<path d="M136 62q-2 30-4 52M170 60q2 30 8 54M154 40q-6 40 0 80" stroke="#6b432d" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><button onclick="go('letter')">There is a letter for you</button></section>
+<section id="letter"><div class="paper"><p>Dear aloul,</p><p>You sent me our pictures and said thank you. So here is my thank you, in a little home with some of us in it.</p><p>Thank you for the proud moments that you let me see. For beating me at bowling and never letting me forget it. For celebrating me every single time. For drawing me in your own crazy way.</p><p>Thank you for running beside me, for sitting next to me through exams, and for having my back when I needed someone.</p><p>This year was not gentle with us, I know. You don’t have to be strong every minute. Some days can be hard, and I will still be right here having your back like you always had mine.</p><p>When a day feels heavy, come back to this house. Look at how much we laughed. Those happy days were real, and I believe there are more waiting for us.</p><p>I am so proud of you. Not for what you achieve, but for who you are.</p><p>You are, and you will always be my star. And if you ever lose sight of light, I’ll be here to remind you that you are.</p><p>Happy New Year. I love you 🤍</p><p>Yours, always,<br>Luju</p></div><button onclick="go('end');fire()">Come to the window</button></section>
+<section id="end"><h1>Happy New Year, my star.<br>Keep being you 🤍</h1><svg class="minis" viewBox="0 0 220 190" aria-label="Us, holding hands">
+<ellipse cx="110" cy="182" rx="90" ry="7" fill="#0003"/>
+<!-- him -->
+<g><rect x="50" y="138" width="15" height="42" rx="7" fill="#3d4a63"/><rect x="72" y="138" width="15" height="42" rx="7" fill="#3d4a63"/>
+<path d="M42 92q26-14 52 0l4 54H38z" fill="#7f9c8a"/>
+<path d="M44 96Q30 120 34 140" stroke="#7f9c8a" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="34" cy="143" r="6.5" fill="#d9a077"/>
+<path d="M90 96Q104 118 110 132" stroke="#7f9c8a" stroke-width="13" fill="none" stroke-linecap="round"/>
+<rect x="61" y="76" width="14" height="14" fill="#d9a077"/>
+<circle cx="40" cy="57" r="6" fill="#d9a077"/><circle cx="96" cy="57" r="6" fill="#d9a077"/>
+<path d="M39 56C36 22 58 16 72 18c22 2 30 18 25 40q-1 12-8 19-3-6-8-3-5 8-13 7-7 3-13-3-7 2-9-5-7-3-7-17z" fill="#64432b"/>
+<path d="M50 34q14-12 34-6M46 50q8-4 12-14M80 34q10 8 11 24" stroke="#835b3b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<!-- her -->
+<g><rect x="138" y="148" width="12" height="32" rx="6" fill="#d9a077"/><rect x="158" y="148" width="12" height="32" rx="6" fill="#d9a077"/>
+<path d="M134 98q20-12 40 0l16 56q-36 12-72 0z" fill="#d9838f"/>
+<path d="M174 102q14 20 12 38" stroke="#d9838f" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="186" cy="143" r="6" fill="#d9a077"/>
+<path d="M134 102q-12 18-24 30" stroke="#d9838f" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="110" cy="134" r="7" fill="#d9a077"/>
+<path d="M154 34c-30 0-32 30-31 50 0 22-8 30-5 40 12 9 24 3 36 7 14-4 28 3 37-8 2-12-7-20-6-40 1-22-3-49-31-49z" fill="#4a2c1d"/>
+<path d="M136 62q-2 30-4 52M170 60q2 30 8 54M154 40q-6 40 0 80" stroke="#6b432d" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><button onclick="go('room')">Back to our pictures</button></section>
+<div id="pop" onclick="shut()"></div><canvas id="c"></canvas>
+<script>
+const photos=[{"src": "p1.jpg", "text": "My proudest moment \ud83e\uddb7\ud83e\udd79"}, {"src": "p2.jpg", "text": "Looking cute together \ud83e\udd0d\u2728"}, {"src": "p3.jpg", "text": "You kicking my ass in bowling \ud83c\udfb3\ud83d\ude02"}, {"src": "p4.jpg", "text": "You celebrating my birthday, always \ud83c\udf82\ud83e\udd73"}, {"src": "p5.jpg", "text": "Your crazy drawing of me \ud83c\udfa8\ud83e\udd23"}, {"src": "p6.jpg", "text": "Our first run ever \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfc3\u200d\u2640\ufe0f"}, {"src": "p7.jpg", "text": "Supporting each other: exams edition \ud83d\udcda\u2615"}, {"src": "p8.jpg", "text": "You having my back, forever \ud83d\udcaa\ud83c\udf0a"}, {"src": "p9.jpg", "text": "Looking cute together, again \ud83d\ude97\ud83c\udf19"}, {"video": "v.mp4", "poster": "p10.jpg", "text": "Your GOLDEN birthday \ud83d\udc51\ud83c\udf82"}, {"src": "p11.jpg", "text": "Your first car ever \ud83d\ude98\ud83d\udd11"}, {"src": "p12.jpg", "text": "Prom... \ud83c\udf93\ud83d\udc83"}, {"src": "p13.jpg", "text": "And looking cute, again \ud83c\udf05\ud83d\udc9e"}];
+const $=i=>document.getElementById(i);
+function go(i){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===i));scrollTo(0,0)}
+/*toBlob_*/photos.forEach(p=>{if(p.video&&p.video.startsWith('data:')){const d=atob(p.video.split(',')[1]),u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);p.video=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}});
+photos.forEach((p,n)=>{const f=document.createElement('button');f.className='frame';f.setAttribute('aria-label',p.text);
+f.innerHTML='<img loading="lazy" src="'+(p.src||p.poster)+'" alt="">'+(p.video?'<b>\u25B6</b>':'');
+f.onclick=()=>{const b=$('pop');b.innerHTML=(p.video?'<video src="'+p.video+'" controls autoplay playsinline onclick="event.stopPropagation()"></video>':'<img src="'+p.src+'" alt="">')+'<p>'+p.text+'</p><small>tap outside to close</small>';b.style.display='flex'};$('wall').appendChild(f)});
+function shut(){$('pop').style.display='none';$('pop').innerHTML=''}
+function fire(){const c=$('c'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;cancelAnimationFrame(window.fw);let p=[],t=0;
+function boom(){const a=Math.random()*c.width,b=40+Math.random()*c.height*.6,h=Math.random()*360,k=1.5+Math.random()*2.5;for(let i=0;i<80;i++){const g=i/80*6.283,v=k*(.55+Math.random()*.6);p.push({a,b,u:Math.cos(g)*v,w:Math.sin(g)*v,l:90,h:h+Math.random()*40})}}
+(function s(){x.clearRect(0,0,c.width,c.height);if(t<900&&t%16==0){boom();if(t%48==0){boom();boom()}}
+p=p.filter(q=>q.l-->0);p.forEach(q=>{q.a+=q.u;q.b+=q.w;q.u*=.985;q.w=q.w*.985+.03;x.fillStyle=`hsla(${q.h},95%,68%,${q.l/90})`;x.beginPath();x.arc(q.a,q.b,2.4,0,6.3);x.fill()});t++;if(t<900||p.length)window.fw=requestAnimationFrame(s)})()}
+</script><button id="mute" aria-label="Music on or off" style="position:fixed;top:10px;right:10px;z-index:4;padding:8px 14px;display:none">🎵</button>
+<script>
+let ac,gain,on=false,step=0,next=0,song;
+const soft=[523,659,784,988,880,784,659,0,587,698,880,1047,988,880,698,0,440,523,659,880,784,659,523,0,392,494,587,784,698,587,494,0].map(f=>[f,1]);
+// Auld Lang Syne (traditional melody): [note, beats]
+const C=523,D=587,F=698,G=784,A=880,c=1047,d=1175;
+const auld=[[C,1],[F,1.5],[F,.5],[F,1],[A,1],[G,1.5],[F,.5],[G,1],[A,1],[F,1.5],[F,.5],[A,1],[c,1],[d,3],[d,1],[c,1.5],[A,.5],[A,1],[F,1],[G,1.5],[F,.5],[G,1],[A,1],[F,1.5],[D,.5],[D,1],[C,1],[F,3],[0,1]];
+song=soft;
+function note(f,t,v){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);o.connect(g).connect(gain);o.start(t);o.stop(t+1.7)}
+function play(){while(next<ac.currentTime+.3){const [f,b]=song[step%song.length];if(f){note(f,next,.12);note(f*2,next,.02);if(step%4==0)note(f/2,next,.05)}step++;next+=b*(song===soft?.42:.5)}}
+function music(v){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.connect(ac.destination);next=ac.currentTime+.9;setInterval(play,100)}ac.resume();on=v;gain.gain.value=v?1:0;document.getElementById('mute').textContent=v?'🎵':'🔇'}
+function tune(s){if(song!==s){song=s;step=0}}
+document.querySelector('.house').addEventListener('click',()=>{const first=!ac;document.getElementById('mute').style.display='block';music(true);if(first)[1319,1047].forEach((f,i)=>note(f,ac.currentTime+i*.28,.2))});
+document.getElementById('mute').onclick=()=>music(!on);
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const t=b.textContent;if(t.includes('window'))tune(auld);if(t.includes('Back to our'))tune(soft)}));
+// quiet while the video is playing
+let was=false;document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&on){was=true;music(false)}},true);
+document.getElementById('pop').addEventListener('click',()=>{if(was){was=false;music(true)}});
+</script>
+</html>
